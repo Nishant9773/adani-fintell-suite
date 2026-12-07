@@ -1,0 +1,34 @@
+=======================================================================
+Endpoint: AI Assistant - Send Chat Message
+=======================================================================
+
+Purpose: Send a user query to the AI assistant and get a response
+
+URL: https://n8n-n8n.qoezvx.easypanel.host/webhook/f/ai-assistant/chat
+Method: POST
+Content-Type: application/json
+
+-------------------------------------------------------------------
+Request Body
+-------------------------------------------------------------------
+{
+    "message": string - User's question or query,
+}
+
+Example Request:
+POST https://n8n-n8n.qoezvx.easypanel.host/webhook/f/ai-assistant/chat
+Content-Type: application/json
+
+{
+    "message": "Show me top 5 anomalies observed in duplicate invoices",
+}
+
+-------------------------------------------------------------------
+Response (Success - 200 OK)
+-------------------------------------------------------------------
+
+[
+  {
+    "output": "Here are the details of the last 2 anomalies identified by the system:\n\n**Invoice IN000000000000027 from M/S JOSHI TRADING COMPANY for ₹21,052.51**\n\n**Anomalies Detected:**\n*   **Price Anomaly (Medium Severity):** No market rate was found for the item \"BILL FOR MATERIAL COST OF MARBLE SLURRY FROM MAKRA...\" with a billed rate of ₹42.56.\n*   **GST Validation (High Severity):** The vendor's business name on the invoice does not match the name registered with the GSTIN.\n*   **GST Validation (High Severity):** The company's business name on the invoice does not match the name registered with the GSTIN.\n*   **GST Rate Anomaly (Medium Severity):** The HSN/SAC code 25210010 is not found in the master list for the billed rate of ₹42.56.\n*   **High-Risk Flag (High Severity):** The invoice has been flagged as high-risk due to multiple critical failures, including GST mismatches combined with price anomalies.\n\nWould you like me to look into any of these anomalies in more detail?"
+  }
+]

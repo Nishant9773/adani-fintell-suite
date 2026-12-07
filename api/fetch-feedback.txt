@@ -1,0 +1,468 @@
+GET https://n8n-n8n.j8euv3.easypanel.host/webhook/f/database/fetch-feedback
+
+Description:
+Retrieve all submitted feedback entries for processed invoices. This endpoint returns a list of all feedback submissions with filtering capabilities.
+
+
+Example Requests:
+
+Get all feedback:
+   GET https://n8n-n8n.j8euv3.easypanel.host/webhook/f/database/fetch-feedback
+
+Response Body (Success - 200 OK):
+[{
+  "_id": {
+    "$oid": "690d1a1dc0d7d24c6849d22c"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "ocr_error",
+  "severity": "critical",
+  "title": "Invoice number extracted incorrectly",
+  "description": "The OCR system extracted the invoice number as 'C0NS-2025-789' instead of 'CONS-2025-789'. The zero was misread as the letter O.",
+  "expected_result": "CONS-2025-789",
+  "actual_result": "C0NS-2025-789",
+  "affected_fields": "invoice_number",
+  "suggested_fix": "Improve OCR training for alphanumeric characters",
+  "submitted_at": "2025-11-05T10:30:00.000Z",
+  "submitted_by": {
+    "name": "Rajesh Kumar",
+    "email": "rajesh.kumar@adani.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1a42c0d7d24c6849d22d"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "ocr_error",
+  "severity": "critical",
+  "title": "Invoice number extracted incorrectly",
+  "description": "The OCR system extracted the invoice number as 'C0NS-2025-789' instead of 'CONS-2025-789'. The zero was misread as the letter O.",
+  "expected_result": "CONS-2025-789",
+  "actual_result": "C0NS-2025-789",
+  "affected_fields": "invoice_number",
+  "suggested_fix": "Improve OCR training for alphanumeric characters",
+  "submitted_at": "2025-11-05T10:30:00.000Z",
+  "submitted_by": {
+    "name": "Rajesh Kumar",
+    "email": "rajesh.kumar@adani.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1a9ec0d7d24c6849d22e"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "gst_validation_error",
+  "severity": "major",
+  "title": "aceaww",
+  "description": "acawe4c",
+  "expected_result": "crweqasfca",
+  "actual_result": "r",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:01:01.872Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1afac0d7d24c6849d22f"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "data_mismatch",
+  "severity": "major",
+  "title": "acewar",
+  "description": "csewa",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:02:34.567Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1b7fc0d7d24c6849d230"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "gst_validation_error",
+  "severity": "major",
+  "title": "acewaw",
+  "description": "cac",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:04:47.020Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1baec0d7d24c6849d231"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "duplicate_detection_error",
+  "severity": "major",
+  "title": "acewawe",
+  "description": "acewwqae d",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:05:34.541Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1c1ac0d7d24c6849d232"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "duplicate_detection_error",
+  "severity": "major",
+  "title": "afsdac",
+  "description": "asw ss",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:07:22.232Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1c24c0d7d24c6849d233"
+  },
+  "invoice_id": "IN000000000000006",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "gst_validation_error",
+  "severity": "major",
+  "title": "afcaww",
+  "description": "a cs ",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:07:32.420Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1c71c0d7d24c6849d234"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "duplicate_detection_error",
+  "severity": "major",
+  "title": "aceac",
+  "description": "erwcawe",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:08:49.411Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1c73c0d7d24c6849d235"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "duplicate_detection_error",
+  "severity": "major",
+  "title": "aceac",
+  "description": "erwcawe",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:08:50.747Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1cd3c0d7d24c6849d236"
+  },
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "gst_validation_error",
+  "severity": "major",
+  "title": "aceqw",
+  "description": "acaesd",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:10:26.936Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d1d13c0d7d24c6849d237"
+  },
+  "invoice_id": "IN000000000000003",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "amount_calculation_error",
+  "severity": "major",
+  "title": "accesdf",
+  "description": "ascdsd",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:11:30.806Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d2024c0d7d24c6849d238"
+  },
+  "invoice_id": "IN000000000000003",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "amount_calculation_error",
+  "severity": "major",
+  "title": "ascewa",
+  "description": "eewac",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:24:36.246Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d20f3c0d7d24c6849d239"
+  },
+  "invoice_id": "IN000000000000002",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "gst_validation_error",
+  "severity": "major",
+  "title": "caewc",
+  "description": "wqaewascas",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:28:02.911Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d219dc0d7d24c6849d23a"
+  },
+  "invoice_id": "IN000000000000003",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "gst_validation_error",
+  "severity": "major",
+  "title": "acawer4e",
+  "description": "qwcawecq",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:30:53.294Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+},
+{
+  "_id": {
+    "$oid": "690d21bdc0d7d24c6849d23b"
+  },
+  "invoice_id": "IN000000000000013",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "duplicate_detection_error",
+  "severity": "major",
+  "title": "asfawecs",
+  "description": "secawsed",
+  "expected_result": "",
+  "actual_result": "",
+  "affected_fields": "",
+  "suggested_fix": "",
+  "submitted_at": "2025-11-06T22:31:25.227Z",
+  "submitted_by": {
+    "name": "Unknown",
+    "email": "unknown@email.com"
+  },
+  "metadata": {
+    "webhookUrl": "https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback",
+    "executionMode": "production",
+    "sourceIp": "14.139.98.104",
+    "forwardedFor": "14.139.98.104",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+  }
+}]
+
+Notes:
+- Results are sorted by submitted_at in descending order (newest first)
+- All timestamps are in ISO 8601 format (UTC)
+- Empty arrays are returned when no feedback matches the criteria
+- Pagination is recommended for large datasets
+- The status field is managed by administrators/support team
+- Resolution details are only populated when status is "resolved"

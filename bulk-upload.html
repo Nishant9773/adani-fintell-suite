@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bulk Upload - Process multiple invoices for Adani Group">
+    <title>Bulk Invoice Upload - Adani Fintell Suite</title>
+    <link rel="icon" type="image/png" href="assets/images/logos/favicon.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/bulk-upload.css">
+    <link rel="stylesheet" href="css/timeline-modal.css">
+    <link rel="stylesheet" href="css/completion-modal.css">
+    <link rel="stylesheet" href="css/notification.css">
+</head>
+<body>
+    <!-- Navbar Container -->
+    <div id="navbar-placeholder"></div>
+    
+    <!-- Sidebar Container -->
+    <div id="sidebar-placeholder"></div>
+    
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <div class="page-container">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <h1 class="page-title">Bulk Invoice Upload</h1>
+                    <p class="page-description">Upload and process multiple invoices at once with automated OCR, GST validation, and compliance checking</p>
+                </div>
+            </header>
+            
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Upload Multiple Invoice Documents</h2>
+                        <p class="card-subtitle">Supported formats: PDF only (Max 50MB per file, up to 50 files)</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- File Upload Area -->
+                        <div class="upload-area" data-upload-area>
+                            <div class="upload-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                                </svg>
+                            </div>
+                            <p class="upload-text">Drag & drop multiple PDF invoices here</p>
+                            <p class="upload-subtext">or</p>
+                            <label for="fileInput" class="browse-btn" tabindex="0" role="button">Browse Files</label>
+                            <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden data-file-input>
+                        </div>
+                        
+                        <!-- File List -->
+                        <div class="file-list" data-file-list style="display: none;">
+                            <div class="file-list-header">
+                                <h3 class="file-list-title">Selected Files (<span data-file-count>0</span>)</h3>
+                                <button class="clear-all-btn" type="button" data-action="clear-all" aria-label="Clear all files">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                                    </svg>
+                                    Clear All
+                                </button>
+                            </div>
+                            <div class="file-items" data-file-items>
+                                <!-- File items will be added here dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="submit-section">
+                            <button class="submit-btn" type="button" data-action="process-all-files" disabled>
+                                <span class="btn-text">Process All Invoices</span>
+                                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Processing Queue Section -->
+            <section class="queue-section" data-queue-section style="display: none;">
+                <div class="queue-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Processing Queue</h2>
+                        <div class="queue-stats">
+                            <span class="stat-item">
+                                <span class="stat-label">Total:</span>
+                                <span class="stat-value" data-queue-total>0</span>
+                            </span>
+                            <span class="stat-item success">
+                                <span class="stat-label">Completed:</span>
+                                <span class="stat-value" data-queue-completed>0</span>
+                            </span>
+                            <span class="stat-item processing">
+                                <span class="stat-label">Processing:</span>
+                                <span class="stat-value" data-queue-processing>0</span>
+                            </span>
+                            <span class="stat-item error">
+                                <span class="stat-label">Failed:</span>
+                                <span class="stat-value" data-queue-failed>0</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="queue-items" data-queue-items>
+                            <!-- Queue items will be added here dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Processing Timeline Popup (same as FinGuard) -->
+    <div class="processing-popup" data-processing-popup style="display: none;">
+        <div class="popup-overlay" data-popup-overlay></div>
+        <div class="popup-content">
+            <div class="popup-header">
+                <div class="popup-header-content">
+                    <h3 class="popup-title">Processing Invoice <span data-current-invoice-number>1</span> of <span data-total-invoices>0</span></h3>
+                    <p class="popup-filename" data-current-filename>document.pdf</p>
+                    <div class="progress-indicator" data-progress-indicator>
+                        <span class="progress-percentage" data-progress-percentage>0%</span>
+                        <span class="progress-text">Complete</span>
+                    </div>
+                </div>
+                <div class="popup-header-actions">
+                    <button class="popup-close-btn" type="button" data-action="minimize-processing" aria-label="Minimize Processing">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M19 13H5v-2h14v2z"/>
+                        </svg>
+                    </button>
+                    <button class="popup-cancel-btn" type="button" data-action="cancel-processing" aria-label="Cancel Processing">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="popup-body">
+                <div class="timeline">
+                    <!-- Step 1: OCR Processing -->
+                    <div class="timeline-item" data-timeline-step="ocr">
+                        <div class="timeline-marker">
+                            <div class="marker-icon" data-step-icon="ocr">
+                                <svg class="icon-pending" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-success" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <svg class="icon-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="step-title">OCR Processing</h4>
+                            <p class="step-description" data-step-description="ocr">Extracting data from invoice...</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Arithmetical Accuracy Check -->
+                    <div class="timeline-item" data-timeline-step="arithmetic">
+                        <div class="timeline-marker">
+                            <div class="marker-icon" data-step-icon="arithmetic">
+                                <svg class="icon-pending" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-success" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <svg class="icon-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="step-title">Arithmetical Accuracy</h4>
+                            <p class="step-description" data-step-description="arithmetic">Verifying calculations...</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Price Anomaly Detection -->
+                    <div class="timeline-item" data-timeline-step="price-anomaly">
+                        <div class="timeline-marker">
+                            <div class="marker-icon" data-step-icon="price-anomaly">
+                                <svg class="icon-pending" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-success" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <svg class="icon-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="step-title">Price Anomaly Detection</h4>
+                            <p class="step-description" data-step-description="price-anomaly">Checking prices...</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Duplicate Detection -->
+                    <div class="timeline-item" data-timeline-step="duplicate">
+                        <div class="timeline-marker">
+                            <div class="marker-icon" data-step-icon="duplicate">
+                                <svg class="icon-pending" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-success" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <svg class="icon-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="step-title">Duplicate Detection</h4>
+                            <p class="step-description" data-step-description="duplicate">Checking for duplicate invoices...</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: GST Validation -->
+                    <div class="timeline-item" data-timeline-step="gst">
+                        <div class="timeline-marker">
+                            <div class="marker-icon" data-step-icon="gst">
+                                <svg class="icon-pending" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-success" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <svg class="icon-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="step-title">GST Validation</h4>
+                            <p class="step-description" data-step-description="gst">Validating GST information...</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: GST Rate Validation -->
+                    <div class="timeline-item" data-timeline-step="gst-rate">
+                        <div class="timeline-marker">
+                            <div class="marker-icon" data-step-icon="gst-rate">
+                                <svg class="icon-pending" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                                <svg class="icon-success" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <svg class="icon-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="step-title">GST Rate Validation</h4>
+                            <p class="step-description" data-step-description="gst-rate">Validating GST rates...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Minimized Processing Indicator -->
+    <div class="minimized-processing" data-minimized-processing style="display: none;">
+        <div class="minimized-content" data-action="expand-processing">
+            <div class="spinner-mini"></div>
+            <div class="minimized-text">
+                <span class="minimized-title">Processing Invoices... <span data-mini-progress>1/5</span></span>
+                <span class="minimized-subtitle" data-current-step>OCR Processing</span>
+            </div>
+        </div>
+        <button class="minimized-close" data-action="cancel-all-processing" aria-label="Stop Processing">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </button>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/utils/api-endpoints.js"></script>
+    <script src="js/utils/templates.js"></script>
+    <script src="js/utils/notification.js"></script>
+    <script src="js/core/navbar.js" defer></script>
+    <script src="js/core/sidebar.js" defer></script>
+    <script src="js/bulk-upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Endpoint Tester - FinGuard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #0B74B0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .endpoint-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .endpoint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0B74B0;
+        }
+
+        .endpoint-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+
+        .endpoint-url {
+            font-size: 0.9rem;
+            color: #6C757D;
+            font-family: monospace;
+        }
+
+        .request-section {
+            margin-bottom: 20px;
+        }
+
+        .section-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #4A4A4A;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #0B74B0 0%, #75479C 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(11, 116, 176, 0.35);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn {
+            background: #28A745;
+        }
+
+        .clear-btn {
+            background: #DC3545;
+        }
+
+        .response-section {
+            margin-top: 20px;
+        }
+
+        .response-box {
+            background: #1A1A1A;
+            color: #00FF00;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .status.success {
+            background: #28A745;
+            color: white;
+        }
+
+        .status.error {
+            background: #DC3545;
+            color: white;
+        }
+
+        .loading {
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #0B74B0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .note {
+            background: #FFF3CD;
+            padding: 12px;
+            border-left: 4px solid #FFC107;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 FinGuard API Endpoint Tester</h1>
+
+        <!-- Detect Duplicate Invoice Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <h2 class="endpoint-title">1. Detect Duplicate Invoice</h2>
+                <span class="endpoint-method">POST</span>
+            </div>
+            <p class="endpoint-url">https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/detect-duplicate</p>
+            
+            <div class="request-section">
+                <div class="section-label">Request Body (JSON):</div>
+                <textarea id="duplicate-request">{
+  "invoice_number": "CONS-2025-789",
+  "invoice_date": "October 12, 2025",
+  "invoice_amount": "188800",
+  "vendor_gstin": "07AADCB3456H1ZP",
+  "company_gstin": "27AAACP1234M1Z1",
+  "hsn_sac_codes": [
+    "998314"
+  ],
+  "line_items": [
+    {
+      "description": "Financial Consulting",
+      "hsn_sac": "998314",
+      "quantity": "40",
+      "rate": "2500",
+      "amount": "100000"
+    },
+    {
+      "description": "Tax Advisory",
+      "hsn_sac": "998314",
+      "quantity": "20",
+      "rate": "3000",
+      "amount": "60000"
+    }
+  ],
+  "subtotal": "160000",
+  "cgst_amount": "14400",
+  "sgst_amount": "14400",
+  "igst_amount": null,
+  "gst_rate": null
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('duplicate')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('duplicate')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('duplicate')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="duplicate-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="duplicate-status"></div>
+                <div class="response-box" id="duplicate-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint checks if the invoice already exists in the system to prevent duplicate entries. Response includes confidence score, matched invoice IDs, duplicate type (exact_match/fuzzy_match), and reason for duplicate detection.
+            </div>
+        </div>
+
+        <!-- Validate GST Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <h2 class="endpoint-title">2. Validate GST</h2>
+                <span class="endpoint-method">POST</span>
+            </div>
+            <p class="endpoint-url">https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/validate-gst</p>
+            
+            <div class="request-section">
+                <div class="section-label">Request Body (JSON):</div>
+                <textarea id="gst-request">{
+  "vendor_gstin": "07AADCB3456H1ZP",
+  "vendor_name": "ABC Consultancy Services Pvt Ltd",
+  "company_gstin": "27AAACP1234M1Z1",
+  "invoice_number": "CONS-2025-789",
+  "invoice_amount": "188800",
+  "cgst_amount": "14400",
+  "sgst_amount": "14400",
+  "igst_amount": null
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('gst')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('gst')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('gst')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="gst-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="gst-status"></div>
+                <div class="response-box" id="gst-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint validates GST numbers against government databases and checks tax calculations for accuracy.
+            </div>
+        </div>
+
+        <!-- Validate GST Rate Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <h2 class="endpoint-title">3. Validate GST Rate</h2>
+                <span class="endpoint-method">POST</span>
+            </div>
+            <p class="endpoint-url">https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/validate-gst-rate</p>
+            
+            <div class="request-section">
+                <div class="section-label">Request Body (JSON):</div>
+                <textarea id="gst-rate-request">{
+  "invoice_number": "CONS-2025-789",
+  "invoice_date": "October 12, 2025",
+  "invoice_amount": "188800",
+  "vendor_gstin": "07AADCB3456H1ZP",
+  "company_gstin": "27AAACP1234M1Z1",
+  "hsn_sac_codes": [
+    "998314"
+  ],
+  "line_items": [
+    {
+      "description": "Financial Consulting",
+      "hsn_sac": "998314",
+      "quantity": "40",
+      "rate": "2500",
+      "amount": "100000",
+      "cgst_rate": "9",
+      "sgst_rate": "9",
+      "igst_rate": null
+    },
+    {
+      "description": "Tax Advisory",
+      "hsn_sac": "998314",
+      "quantity": "20",
+      "rate": "3000",
+      "amount": "60000",
+      "cgst_rate": "9",
+      "sgst_rate": "9",
+      "igst_rate": null
+    }
+  ],
+  "subtotal": "160000",
+  "cgst_amount": "14400",
+  "sgst_amount": "14400",
+  "igst_amount": null,
+  "gst_rate": null
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('gst-rate')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('gst-rate')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('gst-rate')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="gst-rate-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="gst-rate-status"></div>
+                <div class="response-box" id="gst-rate-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint validates GST rates applied on line items against correct rates for their HSN/SAC codes. Returns all_rates_valid (boolean) and list of invalid_items if any discrepancies are found.
+            </div>
+        </div>
+
+        <!-- Add Vendor Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">4. Add Vendor</div>
+                <div class="endpoint-url">POST /webhook/f/vendor-master/add-vendor</div>
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="add-vendor-request">{
+  "vendor_name": "ABC Suppliers Pvt Ltd",
+  "vendor_type": "supplier",
+  "vendor_category": "raw_materials",
+  "contact_person": "Rajesh Kumar",
+  "designation": "Sales Manager",
+  "phone": "9876543210",
+  "alternate_phone": "9876543211",
+  "email": "rajesh@abcsuppliers.com",
+  "website": "https://abcsuppliers.com",
+  "address": "123, Industrial Area, Sector 5",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400001",
+  "country": "India",
+  "gst_number": "27AABCU9603R1ZX",
+  "pan_number": "AABCU9603R",
+  "tan_number": "ABCD12345E",
+  "msme_registration": "micro",
+  "msme_number": "UDYAM-MH-12-1234567",
+  "bank_name": "HDFC Bank",
+  "account_number": "12345678901234",
+  "ifsc_code": "HDFC0001234",
+  "branch_name": "Andheri West",
+  "account_type": "current",
+  "beneficiary_name": "ABC Suppliers Pvt Ltd",
+  "payment_terms": "net_30",
+  "credit_limit": 1000000,
+  "currency": "INR",
+  "vendor_status": "active",
+  "remarks": "Preferred supplier for raw materials",
+  "created_at": "2025-11-06T10:30:00.000Z",
+  "created_by": "user@adani.com"
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('add-vendor')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('add-vendor')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('add-vendor')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="add-vendor-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="add-vendor-status"></div>
+                <div class="response-box" id="add-vendor-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint adds a new vendor to the vendor master database. The vendor_code will be auto-generated by the backend. Returns success status and the generated vendor code along with vendor ID.
+            </div>
+        </div>
+
+        <!-- Add Purchase Order Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">5. Add Purchase Order</div>
+                <div class="endpoint-url">POST /webhook/f/purchase-orders/add-po</div>
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="add-po-request">{
+  "po_date": "2025-11-06",
+  "po_status": "draft",
+  "vendor_reference": {
+    "vendor_code": "690c99d4c0d7d24c6849d224",
+    "vendor_name": "ABC Enterprises Pvt Ltd",
+    "vendor_gst_number": "29ABCDE1234F1Z5"
+  },
+  "delivery_details": {
+    "ship_to_address": {
+      "address_line1": "Warehouse 5, Industrial Zone",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "pin_code": "411001"
+    },
+    "expected_delivery_date": "2025-11-20"
+  },
+  "line_items": [
+    {
+      "line_number": 1,
+      "item_description": "Steel Rods - 10mm diameter",
+      "hsn_code": "7214",
+      "quantity": 100,
+      "unit_of_measurement": "KG",
+      "unit_price": 150.00,
+      "line_total": 15000.00,
+      "tax_rate": 18,
+      "tax_amount": 2700.00,
+      "line_total_with_tax": 17700.00
+    },
+    {
+      "line_number": 2,
+      "item_description": "Cement Bags - 50KG",
+      "hsn_code": "25232900",
+      "quantity": 200,
+      "unit_of_measurement": "BAG",
+      "unit_price": 400.00,
+      "line_total": 80000.00,
+      "tax_rate": 18,
+      "tax_amount": 14400.00,
+      "line_total_with_tax": 94400.00
+    }
+  ],
+  "financial_summary": {
+    "subtotal": 95000.00,
+    "total_tax_amount": 17100.00,
+    "other_charges": {
+      "freight": 2000.00,
+      "packaging_charges": 500.00,
+      "handling_charges": 500.00
+    },
+    "total_other_charges": 3000.00,
+    "grand_total": 115100.00,
+    "currency": "INR"
+  },
+  "payment_terms": {
+    "payment_cycle": "net_30",
+    "advance_payment": 0.00,
+    "retention_percentage": 0.00
+  },
+  "approval_workflow": {
+    "requester": {
+      "name": "Ramesh Kumar",
+      "department": "Operations",
+      "employee_id": "EMP001"
+    },
+    "approver": {
+      "name": "Suresh Patel",
+      "designation": "Senior Manager",
+      "employee_id": "EMP002"
+    }
+  },
+  "budget_allocation": {
+    "cost_center": "CC-OPS-001",
+    "project_code": "PROJ-2024-001",
+    "budget_code": "BUD-2024-Q1"
+  },
+  "contract_reference": {
+    "has_contract": true,
+    "contract_number": "CNT-2024-001",
+    "contract_valid_until": "2024-12-31"
+  },
+  "metadata": {
+    "notes": "Part of Q1 2024 procurement plan. Urgent delivery required."
+  }
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('add-po')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('add-po')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('add-po')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="add-po-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="add-po-status"></div>
+                <div class="response-box" id="add-po-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint creates a new purchase order with complete details including line items, financial summary, and approval workflow. The PO number is automatically generated by the backend. Vendor must be selected from the existing vendor database using vendor_code. Returns success status and the generated PO number and PO ID.
+            </div>
+        </div>
+
+        <!-- Fetch Purchase Orders Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">6. Fetch Purchase Orders</div>
+                <div class="endpoint-url">GET /webhook/f/database/fetch-purchase-orders</div>
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="fetch-pos-request">{}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('fetch-pos')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('fetch-pos')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('fetch-pos')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="fetch-pos-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="fetch-pos-status"></div>
+                <div class="response-box" id="fetch-pos-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint retrieves all purchase orders from the database. Returns an array of PO objects with basic information.
+            </div>
+        </div>
+
+        <!-- Get PO Details Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">7. Get Purchase Order Details</div>
+                <div class="endpoint-url">POST /webhook/f/purchase-orders/get-po-details</div>
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="get-po-details-request">{
+  "po_id": "PO-2024-001"
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('get-po-details')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('get-po-details')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('get-po-details')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="get-po-details-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="get-po-details-status"></div>
+                <div class="response-box" id="get-po-details-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint retrieves complete details of a specific purchase order including all line items, financial summary, and metadata.
+            </div>
+        </div>
+
+        <!-- Add Feedback Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">8. Add Invoice Feedback</div>
+                <div class="endpoint-url">POST /webhook/f/database/add-feedback</div>
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="add-feedback-request">{
+  "invoice_id": "IN000000000000001",
+  "invoice_number": "CONS-2025-789",
+  "vendor_name": "Business Advisory Services LLP",
+  "feedback_type": "ocr_error",
+  "severity": "critical",
+  "title": "Invoice number extracted incorrectly",
+  "description": "The OCR system extracted the invoice number as 'C0NS-2025-789' instead of 'CONS-2025-789'. The zero was misread as the letter O.",
+  "expected_result": "CONS-2025-789",
+  "actual_result": "C0NS-2025-789",
+  "affected_fields": "invoice_number",
+  "suggested_fix": "Improve OCR training for alphanumeric characters",
+  "submitted_at": "2025-11-05T10:30:00.000Z",
+  "submitted_by": {
+    "name": "Rajesh Kumar",
+    "email": "rajesh.kumar@adani.com"
+  }
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('add-feedback')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('add-feedback')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('add-feedback')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="add-feedback-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="add-feedback-status"></div>
+                <div class="response-box" id="add-feedback-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint allows users to submit feedback on processed invoices. Feedback types include: ocr_error, data_mismatch, gst_validation_error, duplicate_detection_error, amount_calculation_error, hsn_sac_error, vendor_details_error, line_items_error, other. Severity levels: critical, major, minor.
+            </div>
+        </div>
+
+        <!-- Store Processed Invoice Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">9. Store Processed Invoice</div>
+                <div class="endpoint-url">POST /webhook/f/finguard/store-processed-invoice</div>
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="store-invoice-request">{
+  "invoice_data": {
+    "invoice_number": "CONS-2025-789",
+    "invoice_date": "October 12, 2025",
+    "invoice_amount": "188800",
+    "vendor_name": "ABC Financial Services",
+    "vendor_gstin": "07AADCB3456H1ZP",
+    "company_gstin": "27AAACP1234M1Z1",
+    "hsn_sac_codes": ["998314"],
+    "line_items": [
+      {
+        "description": "Financial Consulting",
+        "hsn_sac": "998314",
+        "quantity": "40",
+        "rate": "2500",
+        "amount": "100000"
+      }
+    ],
+    "subtotal": "160000",
+    "cgst_amount": "14400",
+    "sgst_amount": "14400",
+    "igst_amount": null,
+    "gst_rate": "18%"
+  },
+  "processing_status": {
+    "ocr_processing": {
+      "success": true,
+      "comments": null
+    },
+    "arithmetic_accuracy": {
+      "success": true,
+      "comments": null
+    },
+    "price_anomaly_check": {
+      "success": true,
+      "comments": "No price anomalies detected"
+    },
+    "duplicate_detection": {
+      "success": true,
+      "comments": "No duplicate found"
+    },
+    "gst_validation": {
+      "success": true,
+      "comments": null
+    },
+    "gst_rate_validation": {
+      "success": true,
+      "comments": "All GST rates are valid"
+    }
+  },
+  "overall_status": "completed",
+  "processed_at": "2025-11-07T14:30:00Z",
+  "file_name": "invoice_2025_789.pdf",
+  "file_type": "pdf"
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('store-invoice')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('store-invoice')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('store-invoice')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="store-invoice-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="store-invoice-status"></div>
+                <div class="response-box" id="store-invoice-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint stores the complete processing results of an invoice after all validation checks. It saves invoice data along with the status of each validation step (OCR, arithmetic accuracy, price anomaly, duplicate detection, GST validation, GST rate validation). Overall status can be: completed, completed_with_warnings, or failed.
+            </div>
+        </div>
+
+        <!-- AI Assistant Chat Endpoint -->
+        <div class="endpoint-section">
+            <div class="endpoint-header">
+                <div class="endpoint-title">AI Assistant - Send Chat Message</div>
+                <span class="method post">POST</span>
+            </div>
+
+            <div class="endpoint-url">
+                https://n8n-n8n.qoezvx.easypanel.host/webhook/f/ai-assistant/chat
+            </div>
+
+            <div class="request-section">
+                <div class="section-label">Request Body:</div>
+                <textarea id="ai-chat-request">{
+    "message": "Show me top 5 anomalies observed in duplicate invoices",
+    "session_id": "sess_001",
+    "context": "finguard"
+}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sendRequest('ai-chat')">Send Request</button>
+                <button class="copy-btn" onclick="copyRequest('ai-chat')">Copy Request</button>
+                <button class="clear-btn" onclick="clearResponse('ai-chat')">Clear Response</button>
+            </div>
+
+            <div class="response-section" id="ai-chat-response-section" style="display: none;">
+                <div class="section-label">Response:</div>
+                <div id="ai-chat-status"></div>
+                <div class="response-box" id="ai-chat-response"></div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> This endpoint sends a user query to the AI assistant and receives a response. The AI has access to anomalies database, processed invoices, purchase orders, vendors, and feedback data. The session_id parameter is optional but recommended for maintaining conversation context.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const endpoints = {
+            duplicate: 'https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/detect-duplicate',
+            gst: 'https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/validate-gst',
+            'gst-rate': 'https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/validate-gst-rate',
+            'add-vendor': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/vendor-master/add-vendor',
+            'add-po': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/purchase-orders/add-po',
+            'fetch-pos': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/fetch-purchase-orders',
+            'get-po-details': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/purchase-orders/get-po-details',
+            'add-feedback': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/database/add-feedback',
+            'store-invoice': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/finguard/store-processed-invoice',
+            'ai-chat': 'https://n8n-n8n.qoezvx.easypanel.host/webhook/f/ai-assistant/chat'
+        };
+
+        async function sendRequest(type) {
+            const requestTextarea = document.getElementById(`${type}-request`);
+            const responseSection = document.getElementById(`${type}-response-section`);
+            const responseBox = document.getElementById(`${type}-response`);
+            const statusDiv = document.getElementById(`${type}-status`);
+
+            // Show loading state
+            responseSection.style.display = 'block';
+            statusDiv.innerHTML = '<span class="loading"><span class="spinner"></span> Sending request...</span>';
+            responseBox.textContent = 'Waiting for response...';
+
+            try {
+                // Parse request body
+                const requestBody = JSON.parse(requestTextarea.value);
+
+                // Send POST request
+                const startTime = Date.now();
+                const response = await fetch(endpoints[type], {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const endTime = Date.now();
+                const duration = endTime - startTime;
+
+                // Get response data
+                const data = await response.json();
+
+                // Display status
+                if (response.ok) {
+                    statusDiv.innerHTML = `<span class="status success">✓ Success (${response.status})</span> <span style="color: #6C757D;">Response time: ${duration}ms</span>`;
+                } else {
+                    statusDiv.innerHTML = `<span class="status error">✗ Error (${response.status})</span> <span style="color: #6C757D;">Response time: ${duration}ms</span>`;
+                }
+
+                // Display response
+                responseBox.textContent = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                statusDiv.innerHTML = '<span class="status error">✗ Error</span>';
+                responseBox.textContent = `Error: ${error.message}\n\nPlease check:\n1. Request body is valid JSON\n2. Network connection is active\n3. Endpoint is accessible`;
+                console.error('Request error:', error);
+            }
+        }
+
+        function copyRequest(type) {
+            const requestTextarea = document.getElementById(`${type}-request`);
+            requestTextarea.select();
+            document.execCommand('copy');
+            
+            // Show feedback
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '✓ Copied!';
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 2000);
+        }
+
+        function clearResponse(type) {
+            const responseSection = document.getElementById(`${type}-response-section`);
+            const responseBox = document.getElementById(`${type}-response`);
+            const statusDiv = document.getElementById(`${type}-status`);
+            
+            responseSection.style.display = 'none';
+            responseBox.textContent = '';
+            statusDiv.innerHTML = '';
+        }
+
+        // Add keyboard shortcut support
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + Enter to send request
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const focusedElement = document.activeElement;
+                if (focusedElement.tagName === 'TEXTAREA') {
+                    const id = focusedElement.id;
+                    const type = id.split('-')[0];
+                    sendRequest(type);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

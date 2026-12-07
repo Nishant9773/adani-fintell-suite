@@ -1,0 +1,108 @@
+POST: https://n8n-n8n.j8euv3.easypanel.host/webhook/f/finguard/detect-duplicate
+
+request body:
+
+
+{
+    "invoice_number": "CONS-2025-789",
+    "invoice_date": "October 12, 2025",
+    "invoice_amount": "188800",
+    "vendor_gstin": "07AADCB3456H1ZP",
+    "company_gstin": "27AAACP1234M1Z1",
+    "hsn_sac_codes": [
+    "998314"
+    ],
+    "line_items": [
+    {
+        "description": "Financial Consulting",
+        "hsn_sac": "998314",
+        "quantity": "40",
+        "rate": "2500",
+        "amount": "100000"
+    },
+    {
+        "description": "Tax Advisory",
+        "hsn_sac": "998314",
+        "quantity": "20",
+        "rate": "3000",
+        "amount": "60000"
+    }
+    ],
+    "subtotal": "160000",
+    "cgst_amount": "14400",
+    "sgst_amount": "14400",
+    "igst_amount": null,
+    "gst_rate": null
+}
+
+response body:
+
+{
+  "is_duplicate": false,
+  "duplicate_type": "none",
+  "confidence_score": 0,
+  "matched_invoice_ids": [],
+  "duplicate_flags": []
+}
+
+
+{
+  "is_duplicate": true,
+  "duplicate_type": "exact_match",
+  "confidence_score": 100,
+  "matched_invoice_ids": ["<matched_invoice_id>"],
+  "duplicate_flags": [
+    {
+      "flag_type": "exact_duplicate",
+      "matched_invoice_id": "<matched_invoice_id>",
+      "confidence": 100,
+      "reason": "Same invoice number and vendor GSTIN"
+    }
+  ]
+}
+
+
+{
+  "is_duplicate": true,
+  "duplicate_type": "fuzzy_match",
+  "confidence_score": 87,
+  "matched_invoice_ids": ["<matched_invoice_id>"],
+  "duplicate_flags": [
+    {
+      "flag_type": "fuzzy_invoice_number",
+      "matched_invoice_id": "<matched_invoice_id>",
+      "confidence": 87,
+      "reason": "Similar invoice number (87.0% match), same vendor, within 5 days"
+    }
+  ]
+}
+
+{
+  "is_duplicate": true,
+  "duplicate_type": "potential_duplicate",
+  "confidence_score": 70,
+  "matched_invoice_ids": ["<matched_invoice_id>"],
+  "duplicate_flags": [
+    {
+      "flag_type": "amount_date_vendor_match",
+      "matched_invoice_id": "<matched_invoice_id>",
+      "confidence": 70,
+      "reason": "Same vendor, similar amount (1.5% variance), within 3 days"
+    }
+  ]
+}
+
+{
+  "is_duplicate": true,
+  "duplicate_type": "content_match",
+  "confidence_score": 85,
+  "matched_invoice_ids": ["<matched_invoice_id>"],
+  "duplicate_flags": [
+    {
+      "flag_type": "line_items_match",
+      "matched_invoice_id": "<matched_invoice_id>",
+      "confidence": 85,
+      "reason": "85% of line items match"
+    }
+  ]
+}

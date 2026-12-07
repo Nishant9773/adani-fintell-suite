@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edit Vendor - Adani Fintell Suite">
+    <title>Edit Vendor - Adani Fintell Suite</title>
+    <link rel="icon" type="image/png" href="assets/images/logos/favicon.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/edit-vendor.css">
+</head>
+<body>
+    <!-- Navbar Container -->
+    <div id="navbar-placeholder"></div>
+    
+    <!-- Sidebar Container -->
+    <div id="sidebar-placeholder"></div>
+    
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <div class="page-container">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <h1 class="page-title">Edit Vendor</h1>
+                    <p class="page-description">Update vendor information and compliance details</p>
+                </div>
+            </header>
+            
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Find Vendor</h2>
+                        <p class="card-subtitle">Search by vendor code or name to edit details</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="search-container">
+                            <div class="search-group">
+                                <label for="searchInput" class="form-label">Search Vendor</label>
+                                <div class="search-input-wrapper">
+                                    <input type="text" 
+                                           id="searchInput" 
+                                           class="search-input" 
+                                           placeholder="Search by name, GST, PAN, email, phone, city, bank..." 
+                                           data-vendor-search>
+                                    <button type="button" class="search-btn" id="searchBtn" data-search-trigger>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <path d="m21 21-4.35-4.35"></path>
+                                        </svg>
+                                        Search
+                                    </button>
+                                </div>
+                                <span class="help-text">You can search by vendor name, GST number, PAN, email, phone, city, state, bank name, or IFSC code</span>
+                            </div>
+                            
+                            <!-- Search Results Dropdown -->
+                            <div class="search-results" id="searchResults" data-search-results hidden></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Form Section (Initially Hidden) -->
+            <section class="form-section" id="formSection" hidden>
+                <form id="editVendorForm" class="vendor-form">
+                    
+                    <!-- Hidden field for vendor code -->
+                    <input type="hidden" id="vendorCode" name="vendor_code">
+                    
+                    <!-- Basic Vendor Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Vendor Information</h2>
+                            <p class="card-subtitle">Basic vendor details and identifiers</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="legalName" class="form-label required">Legal Vendor Name</label>
+                                    <input type="text" id="legalName" name="legal_name" class="form-input" placeholder="Enter registered business name" required>
+                                    <span class="help-text">As per official documents</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="tradeName" class="form-label">Trade Name</label>
+                                    <input type="text" id="tradeName" name="trade_name" class="form-input" placeholder="Enter trade/brand name">
+                                    <span class="help-text">If different from legal name</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vendorType" class="form-label required">Vendor Type</label>
+                                    <select id="vendorType" name="vendor_type" class="form-select" required>
+                                        <option value="">Select type</option>
+                                        <option value="goods_supplier">Goods Supplier</option>
+                                        <option value="service_provider">Service Provider</option>
+                                        <option value="contractor">Contractor</option>
+                                        <option value="manufacturer">Manufacturer</option>
+                                        <option value="distributor">Distributor</option>
+                                        <option value="utilities">Utilities</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vendorCategory" class="form-label required">Vendor Category</label>
+                                    <select id="vendorCategory" name="vendor_category" class="form-select" required>
+                                        <option value="">Select category</option>
+                                        <option value="raw_materials">Raw Materials</option>
+                                        <option value="equipment">Equipment</option>
+                                        <option value="services">Services</option>
+                                        <option value="utilities">Utilities</option>
+                                        <option value="logistics">Logistics</option>
+                                        <option value="it_services">IT Services</option>
+                                        <option value="consulting">Consulting</option>
+                                        <option value="construction">Construction</option>
+                                        <option value="maintenance">Maintenance</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Contact Details</h2>
+                            <p class="card-subtitle">Primary contact information</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="contactPerson" class="form-label required">Contact Person Name</label>
+                                    <input type="text" id="contactPerson" name="contact_person" class="form-input" placeholder="Enter contact person name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="designation" class="form-label">Designation</label>
+                                    <input type="text" id="designation" name="designation" class="form-input" placeholder="Enter designation">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone" class="form-label required">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter phone number" pattern="[0-9]{10}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="alternatePhone" class="form-label">Alternate Phone</label>
+                                    <input type="tel" id="alternatePhone" name="alternate_phone" class="form-input" placeholder="Enter alternate phone" pattern="[0-9]{10}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email" class="form-label required">Email Address</label>
+                                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter email address" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="website" class="form-label">Website</label>
+                                    <input type="url" id="website" name="website" class="form-input" placeholder="Enter website URL">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Address Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Registered Business Address</h2>
+                            <p class="card-subtitle">Official registered address of the vendor</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="registeredAddress1" class="form-label required">Address Line 1</label>
+                                    <input type="text" id="registeredAddress1" name="registered_address_line1" class="form-input" placeholder="Enter address line 1" required>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="registeredAddress2" class="form-label">Address Line 2</label>
+                                    <input type="text" id="registeredAddress2" name="registered_address_line2" class="form-input" placeholder="Enter address line 2 (optional)">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="registeredCity" class="form-label required">City</label>
+                                    <input type="text" id="registeredCity" name="registered_city" class="form-input" placeholder="Enter city" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="registeredState" class="form-label required">State</label>
+                                    <input type="text" id="registeredState" name="registered_state" class="form-input" placeholder="Enter state" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="registeredPincode" class="form-label required">Pincode</label>
+                                    <input type="text" id="registeredPincode" name="registered_pincode" class="form-input" placeholder="Enter pincode" pattern="[0-9]{6}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="registeredCountry" class="form-label required">Country</label>
+                                    <input type="text" id="registeredCountry" name="registered_country" class="form-input" placeholder="Enter country" value="India" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Billing Address Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Billing Address</h2>
+                            <p class="card-subtitle">Address for invoice correspondence (if different from registered)</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-group full-width">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="sameAsRegistered" name="same_as_registered">
+                                    <span>Same as Registered Address</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-grid" id="billingAddressFields">
+                                <div class="form-group full-width">
+                                    <label for="billingAddress1" class="form-label">Address Line 1</label>
+                                    <input type="text" id="billingAddress1" name="billing_address_line1" class="form-input" placeholder="Enter billing address line 1">
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="billingAddress2" class="form-label">Address Line 2</label>
+                                    <input type="text" id="billingAddress2" name="billing_address_line2" class="form-input" placeholder="Enter billing address line 2 (optional)">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="billingCity" class="form-label">City</label>
+                                    <input type="text" id="billingCity" name="billing_city" class="form-input" placeholder="Enter city">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="billingState" class="form-label">State</label>
+                                    <input type="text" id="billingState" name="billing_state" class="form-input" placeholder="Enter state">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="billingPincode" class="form-label">Pincode</label>
+                                    <input type="text" id="billingPincode" name="billing_pincode" class="form-input" placeholder="Enter pincode" pattern="[0-9]{6}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="billingCountry" class="form-label">Country</label>
+                                    <input type="text" id="billingCountry" name="billing_country" class="form-input" placeholder="Enter country" value="India">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- GST & Tax Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">GST & Tax Details</h2>
+                            <p class="card-subtitle">Tax registration and compliance information</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="gstNumber" class="form-label required">GST Registration Number</label>
+                                    <input type="text" id="gstNumber" name="gst_number" class="form-input" placeholder="Enter 15-digit GSTIN" maxlength="15" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}" required>
+                                    <span class="help-text">Format: 22AAAAA0000A1Z5</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="gstStatus" class="form-label required">GST Registration Status</label>
+                                    <select id="gstStatus" name="gst_status" class="form-select" required>
+                                        <option value="">Select GST status</option>
+                                        <option value="regular">Regular</option>
+                                        <option value="composition">Composition Scheme</option>
+                                        <option value="unregistered">Unregistered</option>
+                                        <option value="pending">Pending Registration</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="panNumber" class="form-label required">PAN Number</label>
+                                    <input type="text" id="panNumber" name="pan_number" class="form-input" placeholder="Enter 10-digit PAN" maxlength="10" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" required>
+                                    <span class="help-text">Format: AAAAA9999A</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="tanNumber" class="form-label">TAN Number</label>
+                                    <input type="text" id="tanNumber" name="tan_number" class="form-input" placeholder="Enter 10-digit TAN" maxlength="10" pattern="[A-Z]{4}[0-9]{5}[A-Z]{1}">
+                                    <span class="help-text">Tax Deduction Account Number</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="msmeRegistration" class="form-label">MSME Registration</label>
+                                    <select id="msmeRegistration" name="msme_registration" class="form-select">
+                                        <option value="">Select MSME status</option>
+                                        <option value="not_registered">Not Registered</option>
+                                        <option value="micro">Micro Enterprise</option>
+                                        <option value="small">Small Enterprise</option>
+                                        <option value="medium">Medium Enterprise</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="msmeNumber" class="form-label">MSME/Udyam Number</label>
+                                    <input type="text" id="msmeNumber" name="msme_number" class="form-input" placeholder="Enter MSME/Udyam registration number">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Classification -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Business Classification</h2>
+                            <p class="card-subtitle">HSN/SAC codes for goods/services supplied</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="hsnSacCodes" class="form-label">Typical HSN/SAC Codes</label>
+                                    <input type="text" id="hsnSacCodes" name="hsn_sac_codes" class="form-input" placeholder="Enter HSN/SAC codes (comma separated)">
+                                    <span class="help-text">E.g., 8517, 8471, 9954 (separate multiple codes with commas)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Banking Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Banking Details</h2>
+                            <p class="card-subtitle">Payment and banking information</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="bankName" class="form-label required">Bank Name</label>
+                                    <input type="text" id="bankName" name="bank_name" class="form-input" placeholder="Enter bank name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="accountNumber" class="form-label required">Account Number</label>
+                                    <input type="text" id="accountNumber" name="account_number" class="form-input" placeholder="Enter account number" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="ifscCode" class="form-label required">IFSC Code</label>
+                                    <input type="text" id="ifscCode" name="ifsc_code" class="form-input" placeholder="Enter IFSC code" maxlength="11" pattern="[A-Z]{4}0[A-Z0-9]{6}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="branchName" class="form-label">Branch Name</label>
+                                    <input type="text" id="branchName" name="branch_name" class="form-input" placeholder="Enter branch name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="accountType" class="form-label required">Account Type</label>
+                                    <select id="accountType" name="account_type" class="form-select" required>
+                                        <option value="">Select account type</option>
+                                        <option value="savings">Savings</option>
+                                        <option value="current">Current</option>
+                                        <option value="cash_credit">Cash Credit</option>
+                                        <option value="overdraft">Overdraft</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="beneficiaryName" class="form-label required">Beneficiary Name</label>
+                                    <input type="text" id="beneficiaryName" name="beneficiary_name" class="form-input" placeholder="Enter beneficiary name" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Terms -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Payment Terms</h2>
+                            <p class="card-subtitle">Credit and payment conditions</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="paymentTerms" class="form-label required">Standard Payment Cycle</label>
+                                    <select id="paymentTerms" name="payment_terms" class="form-select" required>
+                                        <option value="">Select payment terms</option>
+                                        <option value="immediate">Immediate</option>
+                                        <option value="net_7">Net 7 Days</option>
+                                        <option value="net_15">Net 15 Days</option>
+                                        <option value="net_30">Net 30 Days</option>
+                                        <option value="net_45">Net 45 Days</option>
+                                        <option value="net_60">Net 60 Days</option>
+                                        <option value="net_90">Net 90 Days</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="preferredPaymentMethod" class="form-label required">Preferred Payment Method</label>
+                                    <select id="preferredPaymentMethod" name="preferred_payment_method" class="form-select" required>
+                                        <option value="">Select payment method</option>
+                                        <option value="neft">NEFT</option>
+                                        <option value="rtgs">RTGS</option>
+                                        <option value="imps">IMPS</option>
+                                        <option value="cheque">Cheque</option>
+                                        <option value="demand_draft">Demand Draft</option>
+                                        <option value="upi">UPI</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="creditLimit" class="form-label">Credit Limit (₹)</label>
+                                    <input type="number" id="creditLimit" name="credit_limit" class="form-input" placeholder="Enter credit limit" min="0" step="1000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="currency" class="form-label required">Currency</label>
+                                    <select id="currency" name="currency" class="form-select" required>
+                                        <option value="INR">INR - Indian Rupee</option>
+                                        <option value="USD">USD - US Dollar</option>
+                                        <option value="EUR">EUR - Euro</option>
+                                        <option value="GBP">GBP - British Pound</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vendorStatus" class="form-label required">Vendor Status</label>
+                                    <select id="vendorStatus" name="vendor_status" class="form-select" required>
+                                        <option value="active">Active</option>
+                                        <option value="pending">Pending Approval</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="blocked">Blocked</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Average Market Pricing -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Average Market Pricing</h2>
+                            <p class="card-subtitle">Historical pricing data for anomaly detection</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="marketPricing" class="form-label">Pricing Information</label>
+                                    <textarea id="marketPricing" name="market_pricing" class="form-textarea" rows="3" placeholder="Enter typical pricing for key items/services (optional)"></textarea>
+                                    <span class="help-text">E.g., Item A: ₹150/unit, Item B: ₹200/unit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Information -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Additional Information</h2>
+                            <p class="card-subtitle">Other relevant details</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="remarks" class="form-label">Remarks/Notes</label>
+                                    <textarea id="remarks" name="remarks" class="form-textarea" rows="3" placeholder="Enter any additional notes or remarks"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn-submit">Update Vendor</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="js/utils/api-endpoints.js"></script>
+    <script src="js/utils/templates.js"></script>
+    <script src="js/core/navbar.js"></script>
+    <script src="js/core/sidebar.js"></script>
+    <script src="js/page/edit-vendor.js"></script>
+</body>
+</html>

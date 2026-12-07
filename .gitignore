@@ -1,0 +1,11 @@
+rules.md
+tasks.txt
+userinput.py
+.github
+console-logs.txt
+
+.env
+Z_account_connect.json
+__pycache__/
+*.pyc
+venv/
